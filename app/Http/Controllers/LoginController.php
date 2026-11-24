@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
@@ -38,7 +39,22 @@ class LoginController extends Controller
 
     public function actionLogin(Request $request)
     {
-        return $this->login($request);
+        $credentials = $request->only('email', 'password');
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            /** @var User $user */
+            $user = Auth::user();
+            $user->tokens()->where('name', 'web_admin_token')->delete();
+
+            $token = $user->createToken('web_admin_token')->plainTextToken;
+            session(['api_token' => $token]);
+            
+            return redirect()->route('admin.home');
+        } else {
+            Session::flash('error', 'Email atau password salah');
+            return redirect('/login');
+        }
     }
 
     public function logout(Request $request)

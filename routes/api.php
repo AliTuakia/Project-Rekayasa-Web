@@ -9,5 +9,6 @@ Route::post('/login', [LoginController::class, 'loginApi']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [LoginController::class, 'logoutApi']);
+    Route::get('/user', [UserController::class, 'getData'])->name('list-users');
     Route::apiResource('users', UserController::class);
 });

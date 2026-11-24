@@ -4,11 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-token" content="{{ session('api_token') }}">
     <title>Document</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('DataTables/datatables.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('DataTables/toastr.min.css') }}">
     <script src="{{ asset('DataTables/jquery-3.6.1.js') }}"></script>
     <script src="{{ asset('DataTables/datatables.min.js') }}"></script>
+    <script src="{{ asset('DataTables/toastr.min.js') }}"></script>
+    <script>
+        const API_TOKEN = "{{ session('api_token') }}";
+        console.log("API TOKEN:", API_TOKEN);
+    </script>
 </head>
 <style>
     body {
@@ -64,6 +71,9 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-white" href="{{ route('admin.project.index') }}">Project</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ route('admin.users.index') }}">Users</a>
                 </li>
             </ul>
             <div class="p-3 border-bottom shadow-sm d-flex justify-content-end align-items-center">
